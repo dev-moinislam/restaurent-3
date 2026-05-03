@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Wholesale Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS reset and base styles */
+        :root {
+            --color-bg: #FCFCFC;
+            --color-surface: #FFFFFF;
+            --color-text-main: #1A1A1A;
+            --color-text-muted: #666666;
+            --color-border: #E8E8E8;
+            --color-accent: #2C2C2C;
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header Section */
+        .section-header {
+            text-align: center;
+            padding: 7rem 2rem 5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-header h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+            color: #111;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        /* Product Section */
+        .products-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 3rem 8rem;
+        }
+
+        /* Accordion */
+        .category-accordion {
+            margin-bottom: 2rem;
+            background: var(--color-surface);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: box-shadow 0.4s ease;
+        }
+
+        .category-accordion:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .accordion-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.25rem 2.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--color-text-main);
+            outline: none;
+        }
+
+        .accordion-title {
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .accordion-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--color-text-muted);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .accordion-header[aria-expanded="true"] .accordion-icon {
+            transform: rotate(180deg);
+            color: var(--color-text-main);
+        }
+
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .accordion-header[aria-expanded="true"] + .accordion-content {
+            grid-template-rows: 1fr;
+        }
+
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        .accordion-padding {
+            padding: 0 2.5rem 2.5rem;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .section-header h1 {
+                font-size: 2.75rem;
+            }
+            .products-container {
+                padding: 0 1.5rem 5rem;
+            }
+            .accordion-header {
+                padding: 1.75rem 1.5rem;
+            }
+            .accordion-padding {
+                padding: 0 1.5rem 1.75rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section-header h1 {
+                font-size: 2.25rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--color-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--color-border);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+            border-color: transparent;
+        }
+
+        .image-wrapper {
+            position: relative;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            overflow: hidden;
+            background-color: #F8F8F8;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .product-card:hover .image-wrapper {
+            border-color: transparent;
+        }
+
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #222;
+            line-height: 1.4;
+        }
+
+        .product-packaging {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .product-packaging svg {
+            opacity: 0.6;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 5rem 2rem;
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+            background: #F9F9F9;
+            border-radius: 12px;
+            border: 1px dashed var(--color-border);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="section-header">
+        <h1>Our Products</h1>
+        <p>Explore our complete range of premium Italian ingredients</p>
+    </header>
+
+    <main class="products-container" id="productsContainer">
+        <!-- Accordions populated by JS -->
+    </main>
+
+    <script>
+        const categories = [
+            "Beverages",
+            "Pasta & Flour",
+            "Cheese & Dairy",
+            "Meat & Cold Cuts",
+            "Vegetables & Preserved",
+            "Desserts & Bakery",
+            "Ice Cream & Frozen",
+            "Oils & Condiments"
+        ];
+
+        // Sample products data generator matching categories
+        const productsData = {
+            "Beverages": [
+                { name: "San Pellegrino Sparkling Water", pack: "24 x 500ml", keyword: "sparkling-water" },
+                { name: "Acqua Panna Still Water", pack: "24 x 500ml", keyword: "water-bottle" },
+                { name: "Limonata Organic", pack: "6 x 330ml", keyword: "lemon-drink" },
+                { name: "Italian Espresso Roast", pack: "1kg Beans", keyword: "espresso-beans" }
+            ],
+            "Pasta & Flour": [
+                { name: "Spaghetti di Gragnano", pack: "12 x 500g", keyword: "spaghetti" },
+                { name: "Penne Rigate", pack: "12 x 500g", keyword: "penne-pasta" },
+                { name: "Tipo 00 Pizza Flour", pack: "25kg Bag", keyword: "flour" },
+                { name: "Semolina Flour", pack: "10kg Bag", keyword: "semolina" }
+            ],
+            "Cheese & Dairy": [
+                { name: "Parmigiano Reggiano 24 Month", pack: "1/8 Wheel (~4kg)", keyword: "parmesan-cheese" },
+                { name: "Mozzarella di Bufala", pack: "12 x 125g", keyword: "mozzarella" },
+                { name: "Gorgonzola Dolce", pack: "1.5kg Wheel", keyword: "blue-cheese" },
+                { name: "Pecorino Romano", pack: "2kg Wedge", keyword: "pecorino" }
+            ],
+            "Meat & Cold Cuts": [
+                { name: "Prosciutto di Parma 18 Month", pack: "Whole Leg (~7kg)", keyword: "prosciutto" },
+                { name: "Salame Milano", pack: "1.2kg Whole", keyword: "salami" },
+                { name: "Guanciale", pack: "800g Piece", keyword: "guanciale" },
+                { name: "Mortadella with Pistachio", pack: "3kg Half", keyword: "mortadella" },
+                { name: "Pancetta Arrotolata", pack: "1.5kg", keyword: "pancetta" }
+            ],
+            "Vegetables & Preserved": [
+                { name: "San Marzano Tomatoes DOP", pack: "6 x 2.5kg Tins", keyword: "canned-tomatoes" },
+                { name: "Artichoke Hearts in Oil", pack: "2kg Jar", keyword: "artichoke" },
+                { name: "Kalamata Olives", pack: "5kg Bucket", keyword: "olives" },
+                { name: "Sun-Dried Tomatoes", pack: "1kg Bag", keyword: "sundried-tomatoes" }
+            ],
+            "Desserts & Bakery": [
+                { name: "Cantuccini Almond Biscuits", pack: "2kg Box", keyword: "cantuccini" },
+                { name: "Savoiardi Ladyfingers", pack: "12 x 400g", keyword: "ladyfingers" },
+                { name: "Panettone Classico", pack: "1kg Box", keyword: "panettone" },
+                { name: "Amaretti Cookies", pack: "500g Bag", keyword: "amaretti" }
+            ],
+            "Ice Cream & Frozen": [
+                { name: "Pistachio Gelato", pack: "5L Tub", keyword: "pistachio-icecream" },
+                { name: "Lemon Sorbet", pack: "5L Tub", keyword: "lemon-sorbet" },
+                { name: "Stracciatella Gelato", pack: "5L Tub", keyword: "stracciatella" },
+                { name: "Tiramisu Gelato", pack: "5L Tub", keyword: "tiramisu" }
+            ],
+            "Oils & Condiments": [
+                { name: "Extra Virgin Olive Oil", pack: "5L Tin", keyword: "olive-oil" },
+                { name: "Balsamic Vinegar of Modena", pack: "500ml Bottle", keyword: "balsamic-vinegar" },
+                { name: "Truffle Oil", pack: "250ml Bottle", keyword: "truffle-oil" },
+                { name: "Basil Pesto Genovese", pack: "1kg Jar", keyword: "pesto" }
+            ]
+        };
+
+        const productsContainer = document.getElementById('productsContainer');
+
+
+
+        const premiumImages = [
+            "1551183053-bf91a1d81141", // Pasta
+            "1486297678162-eb2a19b0a32d", // Cheese
+            "1600803907087-f56d462fd26b", // Meat
+            "1474979266404-7eaacbcd87c5", // Oil
+            "1582284540020-8acbe03f4924", // Veggies
+            "1563805042-7684c8a9e9ce", // Gelato
+            "1576618148400-f54bed99fcfd", // Bakery
+            "1622483767028-3f66f32aef97", // Drink
+            "1598514982205-f36b96d1e8d4", // Pesto
+            "1559525839-b184a4d698c7", // Coffee
+            "1541529086526-db283c563270", // Salami
+            "1588195538326-c5b1e9f80a1b"  // Mozzarella
+        ];
+
+        // Render Accordions and Products
+        categories.forEach((cat, index) => {
+            const id = cat.replace(/ & /g, '-').replace(/ /g, '-').toLowerCase();
+            const isOpen = index === 0;
+            
+            const accordion = document.createElement('div');
+            accordion.className = 'category-accordion';
+            accordion.id = id;
+
+            accordion.innerHTML = `
+                <button class="accordion-header" aria-expanded="${isOpen}" aria-controls="content-${id}">
+                    <span class="accordion-title">${cat}</span>
+                    <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <div class="accordion-content" id="content-${id}">
+                    <div class="accordion-inner">
+                        <div class="accordion-padding">
+                            <div class="product-grid" data-category="${cat}">
+                                <!-- Products injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            productsContainer.appendChild(accordion);
+
+            const grid = accordion.querySelector('.product-grid');
+            renderProducts(productsData[cat], grid);
+        });
+
+        function renderProducts(products, gridElement) {
+            gridElement.innerHTML = '';
+            if (products.length === 0) {
+                gridElement.innerHTML = '<div class="no-results">No products found matching your search.</div>';
+                return;
+            }
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                // Unsplash source is deprecated, using direct high-quality photo IDs mapped to product name
+                const imgIndex = [...product.name].reduce((acc, char) => acc + char.charCodeAt(0), 0) % premiumImages.length;
+                const imageUrl = `https://images.unsplash.com/photo-${premiumImages[imgIndex]}?auto=format&fit=crop&w=400&q=80`;
+                
+                card.innerHTML = `
+                    <div class="image-wrapper">
+                        <img src="${imageUrl}" alt="${product.name}" class="product-image" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-packaging">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                            ${product.pack}
+                        </div>
+                    </div>
+                `;
+                gridElement.appendChild(card);
+            });
+        }
+
+        // Accordion Toggle Logic
+        function toggleAccordion(button) {
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', !isExpanded);
+        }
+
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => toggleAccordion(button));
+        });
+
+    </script>
+</body>
+</html>
